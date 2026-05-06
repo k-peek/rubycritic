@@ -1,28 +1,32 @@
 # frozen_string_literal: true
 
-require 'virtus'
+require 'rubycritic/core/types'
 require 'rubycritic/core/rating'
 
 module RubyCritic
   class AnalysedModule
-    include Virtus.model
-
     # Complexity is reduced by a factor of 25 when calculating cost
     COMPLEXITY_FACTOR = 25.0
 
-    attribute :coverage, Float, default: 0.0
-    attribute :name
-    attribute :smells_count
-    attribute :file_location
-    attribute :file_name
-    attribute :line_count
-    attribute :pathname
-    attribute :smells, Array, default: []
-    attribute :churn
-    attribute :committed_at
-    attribute :complexity, Float, default: Float::INFINITY
-    attribute :duplication, Integer, default: 0
-    attribute :methods_count
+    attr_accessor :coverage, :name, :pathname, :smells, :churn, :committed_at,
+                  :complexity, :duplication, :methods_count
+    attr_writer :smells_count, :file_location, :file_name, :line_count
+
+    def initialize(attributes = {})
+      @coverage = Types::Params::Float[attributes[:coverage] || 0.0]
+      @name = attributes[:name]
+      @smells_count = attributes[:smells_count]
+      @file_location = attributes[:file_location]
+      @file_name = attributes[:file_name]
+      @line_count = attributes[:line_count]
+      @pathname = attributes[:pathname]
+      @smells = Types::Array[attributes[:smells] || []]
+      @churn = attributes[:churn]
+      @committed_at = attributes[:committed_at]
+      @complexity = Types::Params::Float[attributes[:complexity] || Float::INFINITY]
+      @duplication = Types::Params::Integer[attributes[:duplication] || 0]
+      @methods_count = attributes[:methods_count]
+    end
 
     def path
       @path ||= pathname.to_s

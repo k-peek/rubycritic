@@ -31,6 +31,7 @@ Gem::Specification.new do |spec|
   spec.executables   = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
   spec.require_path  = 'lib'
 
+  spec.add_dependency 'dry-types', '~> 1.7'
   spec.add_dependency 'flay', '~> 2.13'
   spec.add_dependency 'flog', '~> 4.7'
   spec.add_dependency 'launchy', '>= 2.5.2'
@@ -43,7 +44,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'ruby_parser', '~> 3.21'
   spec.add_dependency 'simplecov', '>= 0.22.0'
   spec.add_dependency 'tty-which', '~> 0.5.0'
-  spec.add_dependency 'virtus', '~> 2.0'
 
   spec.add_development_dependency 'aruba', '~> 2.3.1', '>= 2.3.1'
   spec.add_development_dependency 'bundler', '>= 2.0.0'
